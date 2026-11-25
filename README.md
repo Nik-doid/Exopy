@@ -25,10 +25,17 @@ Project thumbnails in `public/img/projects/` were generated with `scripts/gen-im
 studio Cloudflare FLUX pipeline. Credentials come only from that studio's `.env`, never from this repo.
 Delete an image and rerun the script to regenerate it.
 
-## Hero still (fallback image)
-Phones, reduced-motion users and browsers without WebGL see `public/img/hero-still*.webp`, a frame of the
-real 3D scene. After changing `src/components/HeroScene.tsx`, open `/?still` on a desktop browser, click
-"Download still", and replace the WebP files (desktop ~1600px tall, mobile cropped ~900px).
+## 3D scenes and fallback images
+Live 3D lives in `src/components/scenes/`:
+- `GlassFan.tsx`: hero glass fan (refractive slabs, emissive core, reflective floor).
+- `FloatingUI.tsx`: Products floating UI panels (canvas-drawn UI textures, pinned scroll separation).
+- Shared: `SceneCanvas.tsx` (DPR cap, adaptive quality, off-screen pause, context-loss fallback), `StudioLights.tsx`,
+  `Effects.tsx`, `useScrollProgress.ts`.
+
+Phones, reduced-motion users, browsers without WebGL and lost WebGL contexts see pre-rendered frames of the same
+scenes: `public/img/hero-still*.webp` and `public/img/floating-ui-still*.webp`. After changing a scene, open
+`/?still=hero` or `/?still=ui` in a desktop browser, click "Download still" (top left), and replace the WebP files
+(desktop ~1600px, mobile ~900px).
 
 ## Motion
 GSAP + ScrollTrigger drive scroll animation and Lenis gives smooth scrolling (`src/motion.ts`).

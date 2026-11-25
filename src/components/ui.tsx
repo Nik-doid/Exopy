@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
+import { Fragment, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
 import { gsap, reducedMotion } from '../motion'
 import { Arrow } from './Icons'
 import { useMagnetic } from './useTilt'
@@ -26,7 +26,7 @@ export function SplitText({ text, className = '' }: { text: string; className?: 
   return (
     <>
       {text.split(' ').map((w, i) => (
-        <span className={`split-w ${className}`} key={i}><span className="split-i">{w}</span>{' '}</span>
+        <Fragment key={i}><span className={`split-w ${className}`}><span className="split-i">{w}</span></span>{' '}</Fragment>
       ))}
     </>
   )

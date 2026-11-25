@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { hero } from '../content/site'
 import { gsap, reducedMotion } from '../motion'
 import { Button, SplitText } from '../components/ui'
 
-const HeroScene = lazy(() => import('../components/HeroScene'))
-const STILL = new URLSearchParams(location.search).has('still')
+const GlassFan = lazy(() => import('../components/scenes/GlassFan'))
+const STILL = new URLSearchParams(location.search).get('still') === 'hero'
 
 const hasWebGL = () => {
   try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false }
@@ -16,7 +17,7 @@ export function HeroFallback() {
     <div className="hero-fallback" aria-hidden="true">
       <picture>
         <source media="(max-width: 767px)" srcSet="/img/hero-still-mobile.webp" />
-        <img src="/img/hero-still.webp" alt="" width={1389} height={1600} fetchPriority="high" />
+        <img src="/img/hero-still.webp" alt="" width={1389} height={1600} {...{ fetchpriority: 'high' }} />
       </picture>
     </div>
   )
@@ -24,10 +25,14 @@ export function HeroFallback() {
 
 export function Hero() {
   const [use3D, setUse3D] = useState(STILL)
+  const [lost, setLost] = useState(false) // WebGL context lost: fall back to the still image
+  const [ready, setReady] = useState(false) // 3D canvas created: hide the still
+  const [layer, setLayer] = useState<HTMLDivElement | null>(null)
   const root = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (STILL || reducedMotion() || window.innerWidth < 768 || !hasWebGL()) return
+    // Reduced motion still gets the 3D object, rendered static (GlassFan skips opening/idle/parallax).
+    if (STILL || window.innerWidth < 768 || !hasWebGL()) return
     // Defer the heavy chunk until the browser is idle so text paints first.
     const ric = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 300))
     ric(() => setUse3D(true))
@@ -57,9 +62,15 @@ export function Hero() {
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-title" ref={root}>
-      <div className="hero__visual">
-        {use3D ? <Suspense fallback={<HeroFallback />}><HeroScene /></Suspense> : <HeroFallback />}
-      </div>
+      {/* still image until the live scene is up (and permanently on phones / without WebGL) */}
+      <div className={`hero__visual${use3D && ready && !lost ? ' is-live' : ''}`}><HeroFallback /></div>
+      {/* live glass fan: fixed background layer behind the whole page, choreographed by scroll */}
+      {use3D && !lost && createPortal(
+        <div className="bg3d" ref={setLayer} aria-hidden="true">
+          <Suspense fallback={null}><GlassFan layer={layer} onReady={() => setReady(true)} onLost={() => setLost(true)} /></Suspense>
+        </div>,
+        document.body,
+      )}
 
       <div className="container hero__inner">
         <div className="hero__copy">

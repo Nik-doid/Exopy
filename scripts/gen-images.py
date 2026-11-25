@@ -23,7 +23,7 @@ from PIL import Image  # noqa: E402
 os.environ.setdefault("CF_STEPS", "8")  # schnell max: more detail than the studio default of 4
 
 STYLE = ("hyperrealistic 3D render, octane render, ray traced reflections, glossy black obsidian and smoked glass "
-         "materials, subsurface glow, volumetric emerald green light #39D84D, rim lighting, shallow depth of field, "
+         "materials, clear glass slabs with thin glowing emerald green #49D257 edge light, glossy black reflective floor mirroring the object, subsurface glow, rim lighting, shallow depth of field, "
          "85mm lens, dark charcoal studio cyclorama, soft contact shadow on floor, ultra detailed, premium product "
          "photography, centered composition, minimal abstract object")
 PROMPTS = {
