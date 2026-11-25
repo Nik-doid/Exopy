@@ -1,0 +1,5 @@
+node_modules
+dist
+*.tmp.jpg
+EXOPY-design-references
+Logo.png
