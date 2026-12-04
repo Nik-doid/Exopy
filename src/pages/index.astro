@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import RetrievalTrace from '../components/RetrievalTrace.astro';
+import SlackThread from '../components/SlackThread.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Ecosystem from '../components/Ecosystem.astro';
+import Status from '../components/Status.astro';
+import Icon from '../components/Icon.astro';
+import CloseCta from '../components/CloseCta.astro';
+import { products, slackCapabilities, site } from '../content/site';
+const rag = products['rag-engine'];
+const slack = products['slack-engine'];
+
+const problems = [
+  {
+    problem: 'The answer exists, but nobody can find it.',
+    approach: 'RAG Engine searches your documents by meaning and answers the question in plain language.',
+    href: rag.href, product: rag.name,
+  },
+  {
+    problem: 'An answer without a source is hard to trust.',
+    approach: 'Every RAG Engine answer shows the document it came from, so people can check it.',
+    href: rag.href, product: rag.name,
+  },
+  {
+    problem: 'Questions and requests get lost in chat.',
+    approach: 'Slack Engine answers in the thread, sums up long conversations and turns requests into tickets and approvals.',
+    href: slack.href, product: slack.name,
+  },
+];
+---
+<Base title={site.name} description={site.description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-enter>
+        <h1 class="display" style="--i:0">AI engines that answer from your organization’s <mark class="hl hl-anim">own knowledge</mark>.</h1>
+        <p class="lede" style="--i:1">
+          Exopy is building two engines on one knowledge base. RAG Engine answers questions from your documents and shows the source. Slack Engine brings that knowledge, and routine requests, into Slack.
+        </p>
+        <div class="actions" style="--i:2">
+          <a class="btn" href={rag.href}>Explore RAG Engine <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="/contact">Contact us</a>
+        </div>
+        <p class="hero-status" style="--i:3"><Status label="Both products in development" /></p>
+      </div>
+      <div class="hero-visual">
+        <RetrievalTrace id="home-trace" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark flagship" aria-labelledby="rag-title">
+    <div class="wrap">
+      <div class="flag-head">
+        <div>
+          <p class="flag-status"><span class="flag-tag">Flagship</span><Status /></p>
+          <h2 id="rag-title" class="display">{rag.name}</h2>
+        </div>
+        <div class="flag-copy">
+          <p class="lede">{rag.oneLine}</p>
+          <p class="muted">{rag.summary}</p>
+          <a class="link arrow-link" href={rag.href}>See how RAG Engine works <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <Pipeline />
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="slack-title">
+    <div class="wrap grid slack-grid">
+      <div class="slack-copy">
+        <p><Status /></p>
+        <h2 id="slack-title" class="h1">{slack.name}</h2>
+        <p class="lede">{slack.oneLine}</p>
+        <ul role="list" class="cap-list">
+          {slackCapabilities.map((c) => <li><Icon name="check" size={18} /> {c.title}</li>)}
+        </ul>
+        <a class="link arrow-link" href={slack.href}>Explore Slack Engine <Icon name="arrow" /></a>
+      </div>
+      <div class="slack-visual">
+        <SlackThread id="home-thread" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="eco-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="eco-title" class="h2 q">How do the two engines fit together?</h2>
+        <p>Both engines draw on the same knowledge bases. What your organization sets up once serves people on the web and in Slack.</p>
+      </div>
+      <Ecosystem />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problems-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="problems-title" class="h2 q">What problems is Exopy working on?</h2>
+        <p>Organizations write a great deal down. The hard part is getting the right part of it to the person asking, at the moment they ask.</p>
+      </div>
+      <ul role="list" class="problems">
+        {problems.map((p) => (
+          <li class="problem">
+            <h3 class="h3">{p.problem}</h3>
+            <div>
+              <p>{p.approach}</p>
+              <a class="link arrow-link" href={p.href}>{p.product} <Icon name="arrow" size={16} /></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="link arrow-link" href="/solutions">All use cases <Icon name="arrow" size={16} /></a><a class="link arrow-link" href="/about">How Exopy builds software <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <CloseCta />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 1rem + 5vw, 5.5rem) clamp(4rem, 2rem + 6vw, 7rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: var(--s-5); }
+  .hero-copy h1 { font-size: clamp(2.6rem, 1.4rem + 3vw, 4.6rem); max-width: 15ch; }
+  .hero-copy .lede { max-width: 44ch; }
+  .hero-status { margin-top: var(--s-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-visual { animation: enter 1s var(--ease-out) 0.35s both; }
+  }
+  @media (max-width: 1023px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-copy h1 { max-width: 14ch; }
+  }
+
+  .flag-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6) var(--s-8); align-items: start; margin-bottom: var(--s-9); }
+  .flag-head .display { font-size: clamp(3.2rem, 1.8rem + 6vw, 8rem); margin-top: var(--s-4); }
+  .flag-status { display: flex; gap: var(--s-3); align-items: center; }
+  .flag-tag { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; background: var(--green); color: var(--ink); padding: 0.4em 0.7em; border-radius: var(--radius-s); }
+  .flag-copy { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  @media (min-width: 1024px) { .flag-copy { padding-top: var(--s-7); } }
+  .flag-copy .lede { color: var(--on-dark); max-width: 30ch; font-size: var(--step-2); line-height: 1.25; font-family: var(--font-display); font-weight: 600; font-stretch: 92%; letter-spacing: -0.01em; }
+  .flag-copy .muted { max-width: 52ch; }
+  @media (max-width: 1023px) { .flag-head { grid-template-columns: 1fr; margin-bottom: var(--s-8); } }
+
+  .slack-grid { align-items: center; }
+  .slack-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+  .slack-visual { grid-column: 7 / -1; }
+  .cap-list { display: grid; gap: var(--s-2); }
+  .cap-list li { display: flex; align-items: center; gap: var(--s-3); font-weight: 500; }
+  .cap-list :global(svg) { color: var(--green-deep); flex: none; }
+  @media (max-width: 1023px) { .slack-copy, .slack-visual { grid-column: 1 / -1; } }
+
+  .problems { border-top: 1px solid var(--rule-strong); }
+  .problem { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); padding: var(--s-6) 0; border-bottom: 1px solid var(--rule); transition: background-color 0.3s; }
+  .problem h3 { grid-column: 1 / span 6; max-width: 20ch; }
+  .problem > div { grid-column: 8 / -1; display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+  .problem p { color: var(--ink-2); max-width: 46ch; }
+  .more { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); }
+  @media (max-width: 767px) { .problem h3, .problem > div { grid-column: 1 / -1; } }
+
+</style>

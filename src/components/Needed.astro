@@ -1,0 +1,23 @@
+---
+/** A visible, honest gap: content Exopy still has to supply. Never mistaken for real copy. */
+interface Props { text: string; title?: string }
+const { text, title = 'Content needed' } = Astro.props;
+---
+<aside class="needed" aria-label={title}>
+  <p class="needed-h"><span class="needed-dot" aria-hidden="true"></span>{title}</p>
+  <p class="needed-t">{text}</p>
+</aside>
+<style>
+  .needed {
+    border: 1.5px dashed var(--rule-strong); border-radius: var(--radius);
+    padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-1);
+    background: rgb(127 74 6 / 0.04);
+    max-width: 66ch;
+  }
+  :global(.band-dark) .needed { border-color: rgb(237 239 233 / 0.3); background: none; }
+  .needed-h { display: flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warning); }
+  :global(.band-dark) .needed-h { color: #e5b567; }
+  .needed-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .needed-t { font-size: 0.95rem; color: var(--ink-2); }
+  :global(.band-dark) .needed-t { color: var(--on-dark-2); }
+</style>

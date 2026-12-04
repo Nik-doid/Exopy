@@ -1,0 +1,227 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Brand: taken from logo.png (single flat fill #49D257). */
+  --green: #49d257;
+  --green-deep: #19702e; /* AA text/links on paper */
+  --green-ink: #0e3b18; /* text on green fills when ink is too heavy */
+  --green-tint: #e2f5e2;
+
+  /* Neutrals: warm paper and green-leaning ink, so the brand green reads as native. */
+  --paper: #f4f3ee;
+  --paper-2: #ebeae3;
+  --surface: #fbfaf7;
+  --ink: #0f1310;
+  --ink-2: #353c36;
+  --muted: #59615a;
+  --rule: rgb(15 19 16 / 0.14);
+  --rule-strong: rgb(15 19 16 / 0.32);
+
+  --graphite: #161b17;
+  --graphite-2: #1f2620;
+  --on-dark: #edefe9;
+  --on-dark-2: #b4bbb4;
+  --rule-dark: rgb(237 239 233 / 0.14);
+
+  --success: #19702e;
+  --warning: #7f4a06;
+  --error: #b3361f;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.32rem + 0.8vw, 2rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.6vw, 3rem);
+  --step-4: clamp(2.4rem, 1.8rem + 2.8vw, 4.4rem);
+  --step-5: clamp(2.9rem, 1.9rem + 4.6vw, 6rem);
+
+  /* Space (4px base) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+  --section: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  --max: 1320px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --radius-s: 2px;
+  --radius: 6px;
+  --radius-l: 12px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --nav-h: 72px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+img, svg, video { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, .display, .h1, .h2, .h3, .h4 {
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-stretch: 84%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+p, li { text-wrap: pretty; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+
+::selection { background: var(--green); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--green-deep); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible, .band-dark :focus-visible { outline-color: var(--green); }
+html { scrollbar-color: var(--muted) var(--paper-2); }
+input, textarea { caret-color: var(--green-deep); }
+
+/* ---------- Layout ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.section { padding-block: var(--section); }
+.section + .section:not(.band-dark):not(.band-alt) { border-top: 1px solid var(--rule); }
+.band-dark { background: var(--graphite); color: var(--on-dark); }
+.band-dark + .section, .band-alt + .section { border-top: 0 !important; }
+.band-alt { background: var(--paper-2); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: var(--s-7); }
+@media (max-width: 1023px) { .grid { column-gap: var(--s-5); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Type helpers ---------- */
+.display { font-size: var(--step-5); line-height: 0.95; letter-spacing: -0.03em; font-weight: 800; font-stretch: 78%; }
+.h1 { font-size: var(--step-4); line-height: 0.98; font-weight: 800; font-stretch: 80%; }
+.h2 { font-size: var(--step-3); }
+.h3 { font-size: var(--step-2); }
+.h4 { font-size: var(--step-1); font-stretch: 90%; letter-spacing: -0.01em; }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 38ch; }
+.band-dark .lede { color: var(--on-dark-2); }
+.muted { color: var(--muted); }
+.band-dark .muted { color: var(--on-dark-2); }
+.prose { max-width: 66ch; }
+.prose > * + * { margin-top: var(--s-4); }
+.prose p, .prose li { color: var(--ink-2); }
+.band-dark .prose p, .band-dark .prose li { color: var(--on-dark-2); }
+.meta { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); }
+
+/* The question mark motif: a heading phrased as the visitor's question hangs an
+   inverted mark in the margin, echoing the logo's ¿? pair. Decorative only. */
+.q { position: relative; }
+.q::before {
+  content: '¿' / '';
+  color: var(--green);
+  font-weight: 800;
+  margin-right: 0.08em;
+}
+@media (min-width: 1200px) {
+  .q::before { position: absolute; right: 100%; margin-right: 0.12em; }
+}
+.band-alt .q::before, .q.q-deep::before { color: var(--green-deep); }
+
+/* ---------- Links ---------- */
+a { color: inherit; }
+.link {
+  color: var(--green-deep);
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+  padding-bottom: 1px;
+}
+.link:hover { background-size: 100% 1.5px; }
+.band-dark .link { color: var(--green); }
+.prose a { color: var(--green-deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.arrow-link { display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; background-position: 0 calc(50% + 0.75em); }
+.arrow-link svg { transition: transform 0.3s var(--ease-out); }
+.arrow-link:hover svg { transform: translateX(3px); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg: var(--green); --fg: var(--ink); --bd: var(--green);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; padding: 0.7em 1.25em;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.98rem; line-height: 1.1;
+  color: var(--fg); background: var(--bg); border: 1.5px solid var(--bd);
+  border-radius: var(--radius); text-decoration: none; white-space: nowrap;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn:hover { --bg: #5ce06a; --bd: #5ce06a; transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.08s; }
+.btn-secondary { --bg: transparent; --fg: var(--ink); --bd: var(--rule-strong); }
+.btn-secondary:hover { --bg: var(--ink); --fg: var(--paper); --bd: var(--ink); }
+.band-dark .btn-secondary { --fg: var(--on-dark); --bd: rgb(237 239 233 / 0.35); }
+.band-dark .btn-secondary:hover { --bg: var(--on-dark); --fg: var(--graphite); --bd: var(--on-dark); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; pointer-events: none; }
+.btn svg { width: 1em; height: 1em; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 479px) { .actions .btn { flex: 1 1 100%; } }
+
+/* ---------- Hero entrance (one authored load moment per page) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > * {
+    animation: enter 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+  }
+  @keyframes enter {
+    from { opacity: 0.01; transform: translateY(18px); filter: blur(4px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Replay controls only make sense when the examples animate. */
+@media (prefers-reduced-motion: reduce) { [data-trace-replay], [data-seq-replay] { display: none !important; } }
+
+/* ---------- Section heads ---------- */
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); align-items: end; margin-bottom: var(--s-8); }
+.sec-head > h2 { grid-column: 1 / span 7; }
+.sec-head > p { grid-column: 8 / -1; color: var(--ink-2); max-width: 44ch; }
+.band-dark .sec-head > p { color: var(--on-dark-2); }
+@media (max-width: 1023px) {
+  .sec-head > h2, .sec-head > p { grid-column: 1 / -1; }
+  .sec-head { margin-bottom: var(--s-7); }
+}
+
+/* Highlighter mark: the same stroke that marks matched passages in the Retrieval Trace. */
+.hl {
+  background: linear-gradient(var(--green), var(--green)) 0 86% / 100% 0.28em no-repeat;
+  color: inherit; padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl-anim { animation: hl 1s var(--ease-out) 0.7s both; }
+  @keyframes hl { from { background-size: 0 0.28em; } }
+}
+
+/* ---------- Page hero (inner pages) ---------- */
+.page-hero { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
+.page-hero .h1 { max-width: 16ch; }
+.page-hero .lede { margin-top: var(--s-5); max-width: 46ch; }
+.page-hero .actions { margin-top: var(--s-6); }
+
+/* 12-column grids need narrow gutters on phones, or eleven gaps alone exceed a 320px screen. */
+@media (max-width: 767px) {
+  .grid, .sec-head, .problem, .case, .rag-hero-head { column-gap: var(--s-2) !important; }
+}

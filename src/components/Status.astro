@@ -1,0 +1,10 @@
+---
+interface Props { label?: string }
+const { label = 'In development' } = Astro.props;
+---
+<span class="status"><span class="status-dot" aria-hidden="true"></span>{label}</span>
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; padding: 0.35em 0.7em; border: 1px solid var(--rule-strong); border-radius: var(--radius-s); }
+  :global(.band-dark) .status { border-color: rgb(237 239 233 / 0.3); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgb(73 210 87 / 0.25); }
+</style>

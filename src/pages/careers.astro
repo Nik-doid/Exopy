@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
+import Icon from '../components/Icon.astro';
+import CloseCta from '../components/CloseCta.astro';
+import { needed, principles } from '../content/site';
+// Add roles here when they open. An empty list shows the "no open roles" state.
+const openings: { title: string; location: string; type: string; href: string }[] = [];
+---
+<Base title="Careers" description="Careers at Exopy: how we work, why you might want to build AI engines with us, and how to get in touch about future roles.">
+  <section class="page-hero">
+    <div class="wrap" data-enter>
+      <h1 class="h1" style="--i:0">Build the engines with us.</h1>
+      <p class="lede" style="--i:1">Exopy builds AI software that organizations can check and trust. If that is the kind of work you want to do, we would like to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why">
+    <div class="wrap grid">
+      <h2 id="why" class="h2 q split-h">Why work on Exopy’s engines?</h2>
+      <div class="split-b">
+        <ul role="list" class="why">
+          <li><h3 class="h4">Early, and it shows in the work</h3><p>Both products are in development. The people who join now shape how they work.</p></li>
+          <li><h3 class="h4">Problems people recognize</h3><p>Finding an answer that is already written down, and getting a request seen to, are problems nearly everyone at work has had.</p></li>
+          <li><h3 class="h4">Principles we hold ourselves to</h3><p>{principles.map((p) => p.title).join(' · ')}.</p></li>
+        </ul>
+        <div class="needed-gap"><Needed text={needed.careersCulture} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="open">
+    <div class="wrap grid">
+      <h2 id="open" class="h2 split-h">Open roles</h2>
+      <div class="split-b">
+        {openings.length > 0 ? (
+          <ul role="list" class="roles">
+            {openings.map((o) => (
+              <li><a href={o.href}><span class="h4">{o.title}</span><span class="meta">{o.location} · {o.type}</span><Icon name="arrow" /></a></li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty">
+            <p class="h3">No open roles right now.</p>
+            <p>We will list roles here when they open. If you would like to be considered for future roles, send us a short note about yourself and the work you want to do.</p>
+            <div class="actions"><a class="btn" href="/contact?inquiry=careers">Send us a note <Icon name="arrow" /></a></div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <CloseCta title="Want to talk about working here?" body="Tell us what you do and what you would like to build. We read every note." href="/contact?inquiry=careers" label="Get in touch" />
+</Base>
+
+<style>
+  .split-h { grid-column: 1 / span 5; align-self: start; }
+  .split-b { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .split-h, .split-b { grid-column: 1 / -1; } }
+  .why { display: grid; gap: var(--s-6); }
+  .why li { display: flex; flex-direction: column; gap: var(--s-2); border-top: 1px solid var(--rule-strong); padding-top: var(--s-4); }
+  .why p { color: var(--ink-2); }
+  .needed-gap { margin-top: var(--s-6); }
+  .empty { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  .empty p:not(.h3) { color: var(--ink-2); max-width: 52ch; }
+  .roles a { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+</style>

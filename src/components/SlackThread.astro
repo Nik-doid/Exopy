@@ -1,0 +1,142 @@
+---
+/**
+ * Illustrative Slack conversation showing Slack Engine's documented capabilities.
+ * Names, channels and ticket numbers are made up and labelled as an example.
+ */
+import Icon from './Icon.astro';
+interface Props { full?: boolean; id?: string }
+const { full = false, id = 'thread' } = Astro.props;
+---
+<figure class="thread" data-seq aria-labelledby={`${id}-desc`}>
+  <div class="th-bar">
+    <span class="th-channel"># ops-requests</span>
+    <span class="trace-tag th-tag">Illustrative example</span>
+    <button class="th-replay" type="button" data-seq-replay aria-label="Replay the example"><Icon name="replay" size={16} /> <span>Replay</span></button>
+  </div>
+  <ol class="th-list" role="list">
+    {full && (
+      <>
+        <li class="msg" data-seq-item>
+          <span class="avatar a1" aria-hidden="true">BL</span>
+          <div class="msg-body">
+            <p class="msg-head"><b>Bea L.</b> <span>9:41</span></p>
+            <p><span class="mention">@Slack Engine</span> what’s the cut-off for submitting expenses this month?</p>
+          </div>
+        </li>
+        <li class="msg bot" data-seq-item data-bot>
+          <span class="avatar bot-av" aria-hidden="true"><img src="/mark.png" alt="" width="20" height="23" /></span>
+          <div class="msg-body">
+            <p class="msg-head"><b>Slack Engine</b> <span class="app">App</span> <span>9:41</span></p>
+            <p>Expenses for this month need to be submitted by the 25th. Late claims roll into next month’s run.</p>
+            <p class="from"><Icon name="doc" size={14} /> From: Finance handbook, Expenses</p>
+          </div>
+        </li>
+      </>
+    )}
+    <li class="msg" data-seq-item>
+      <span class="avatar a2" aria-hidden="true">RM</span>
+      <div class="msg-body">
+        <p class="msg-head"><b>Ruth M.</b> <span>10:12</span></p>
+        <p><span class="mention">@Slack Engine</span> I’ve been out since Monday. Can you sum up the office move thread?</p>
+      </div>
+    </li>
+    <li class="msg bot" data-seq-item data-bot>
+      <span class="avatar bot-av" aria-hidden="true"><img src="/mark.png" alt="" width="20" height="23" /></span>
+      <div class="msg-body">
+        <p class="msg-head"><b>Slack Engine</b> <span class="app">App</span> <span>10:12</span></p>
+        <p class="sum-h">Summary of 46 messages</p>
+        <ul class="sum">
+          <li><b>Decided:</b> the move is on the 14th; desks are packed by the 12th.</li>
+          <li><b>Open:</b> who collects the new keys.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="msg" data-seq-item>
+      <span class="avatar a3" aria-hidden="true">KA</span>
+      <div class="msg-body">
+        <p class="msg-head"><b>Kofi A.</b> <span>10:20</span></p>
+        <p><span class="mention">@Slack Engine</span> my laptop won’t charge, I need a replacement.</p>
+      </div>
+    </li>
+    <li class="msg bot" data-seq-item data-bot>
+      <span class="avatar bot-av" aria-hidden="true"><img src="/mark.png" alt="" width="20" height="23" /></span>
+      <div class="msg-body">
+        <p class="msg-head"><b>Slack Engine</b> <span class="app">App</span> <span>10:20</span></p>
+        <div class="card">
+          <p class="card-row"><span class="card-k">Ticket</span><span>IT-482 · Laptop replacement</span></p>
+          <p class="card-row"><span class="card-k">Approval</span><span>Sent to Kofi’s team lead</span></p>
+          <p class="card-status"><span class="dot" aria-hidden="true"></span> Waiting for sign-off</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <figcaption id={`${id}-desc`} class="sr-only">
+    Illustrative example of Slack Engine in a Slack channel{full ? ': it answers a question about expenses from the finance handbook,' : ':'} it summarizes a 46-message thread into decisions and open items, and it turns a laptop request into a ticket and sends it for approval.
+  </figcaption>
+</figure>
+
+<script>
+  import { initSequences } from '../scripts/sequence';
+  initSequences();
+</script>
+
+<style>
+  .thread {
+    --t-bg: var(--surface); --t-fg: var(--ink); --t-muted: var(--muted); --t-rule: var(--rule); --t-tile: var(--paper);
+    background: var(--t-bg); color: var(--t-fg);
+    border: 1px solid var(--t-rule); border-radius: var(--radius-l);
+    box-shadow: 0 30px 60px -40px rgb(15 19 16 / 0.35);
+    overflow: hidden;
+  }
+  :global(.band-dark) .thread {
+    --t-bg: var(--graphite-2); --t-fg: var(--on-dark); --t-muted: var(--on-dark-2); --t-rule: var(--rule-dark); --t-tile: #262e27;
+    box-shadow: none;
+  }
+  .th-bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5); border-bottom: 1px solid var(--t-rule); }
+  .th-channel { font-weight: 600; }
+  .th-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--t-muted); border: 1px solid var(--t-rule); padding: 0.15em 0.55em; border-radius: var(--radius-s); }
+  .th-replay {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em; min-height: 40px; padding: 0 0.8rem;
+    border-radius: var(--radius); background: transparent; border: 1px solid var(--t-rule); color: var(--t-fg); font-size: 0.85rem; font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .th-replay:hover { background: var(--t-tile); }
+  .th-replay:active { transform: scale(0.97); }
+  .th-replay[disabled] { opacity: 0.45; cursor: default; }
+  .th-list { list-style: none; padding: var(--s-4) var(--s-5) var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
+  .msg { display: grid; grid-template-columns: 36px 1fr; gap: var(--s-3); font-size: 0.95rem; line-height: 1.5; transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
+  .avatar { width: 36px; height: 36px; border-radius: var(--radius); display: grid; place-items: center; font-size: 0.72rem; font-weight: 600; color: var(--ink); }
+  .a1 { background: #e7d7b8; } .a2 { background: #c9d9e8; } .a3 { background: #ead0c6; }
+  .bot-av { background: var(--graphite); }
+  .msg-head { display: flex; align-items: baseline; gap: 0.5em; line-height: 1.3; margin-bottom: 0.15rem; }
+  .msg-head span { font-size: 0.75rem; color: var(--t-muted); }
+  .msg-head .app { font-size: 0.65rem; font-weight: 600; padding: 0.05em 0.35em; border-radius: var(--radius-s); background: var(--t-tile); color: var(--t-muted); }
+  .mention { color: var(--green-deep); background: var(--green-tint); padding: 0 0.2em; border-radius: var(--radius-s); font-weight: 500; }
+  :global(.band-dark) .mention { color: var(--green); background: rgb(73 210 87 / 0.14); }
+  .from { display: inline-flex; align-items: center; gap: 0.35em; margin-top: var(--s-2); font-family: var(--font-mono); font-size: 0.72rem; padding: 0.3em 0.55em; border-radius: var(--radius-s); background: var(--green); color: var(--ink); }
+  .sum-h { font-weight: 600; }
+  .sum { padding-left: 1.1em; margin-top: 0.2rem; }
+  .sum li::marker { color: var(--green); }
+  .card { margin-top: var(--s-2); border: 1px solid var(--t-rule); border-radius: var(--radius); padding: var(--s-3) var(--s-4); display: grid; gap: 0.35rem; max-width: 380px; background: var(--t-tile); }
+  .card-row { display: flex; gap: var(--s-3); font-size: 0.88rem; }
+  .card-k { font-family: var(--font-mono); font-size: 0.72rem; color: var(--t-muted); min-width: 68px; padding-top: 0.15em; }
+  .card-status { display: flex; align-items: center; gap: 0.5em; font-size: 0.82rem; font-weight: 600; color: var(--warning); margin-top: 0.2rem; }
+  :global(.band-dark) .card-status { color: #e5b567; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  .thread[data-state='ready'] .msg { opacity: 0; transform: translateY(10px); }
+  .thread .msg.is-on { opacity: 1; transform: none; }
+  .msg.is-typing .msg-body > :not(.msg-head) { visibility: hidden; }
+  .msg.is-typing .msg-body { position: relative; }
+  .msg.is-typing .msg-body::after {
+    content: ''; position: absolute; left: 0; top: 1.6rem; width: 34px; height: 8px;
+    background: radial-gradient(circle 3px, var(--t-muted) 98%, transparent) 0 50% / 12px 8px repeat-x;
+    animation: dots 0.9s steps(3) infinite;
+  }
+  @keyframes dots { from { width: 10px; } to { width: 36px; } }
+  @media (max-width: 479px) {
+    .th-replay span { display: none; }
+    .th-replay { width: 40px; padding: 0; justify-content: center; }
+    .th-list { padding-inline: var(--s-4); }
+  }
+</style>

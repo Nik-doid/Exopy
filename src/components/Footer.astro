@@ -1,0 +1,71 @@
+---
+import { nav, site } from '../content/site';
+const company = [
+  { href: '/about', label: 'About' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
+];
+const explore = [
+  { href: '/products', label: 'All products' },
+  { href: '/solutions', label: 'Solutions' },
+  { href: '/insights', label: 'Insights' },
+];
+---
+<footer class="footer band-dark">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" aria-label="Exopy home" class="footer-logo"><img src="/logo-tight.png" alt="Exopy" width="99" height="64" loading="lazy" decoding="async" /></a>
+        <p>AI engines that answer from your organization’s own knowledge.</p>
+        <a class="link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <p class="footer-h">Products</p>
+          <ul role="list">{nav.products.map((p) => <li><a href={p.href}>{p.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="footer-h">Explore</p>
+          <ul role="list">{explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="footer-h">Company</p>
+          <ul role="list">{company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        {site.social.length > 0 && (
+          <div>
+            <p class="footer-h">Follow</p>
+            <ul role="list">{site.social.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}</ul>
+          </div>
+        )}
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© {site.year} {site.legalName}</p>
+      <p>Slack is a trademark of Slack Technologies, LLC. Exopy is not affiliated with or endorsed by Slack.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--s-9) var(--s-6); }
+  .footer-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-8); padding-bottom: var(--s-8); border-bottom: 1px solid var(--rule-dark); }
+  .footer-brand { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  .footer-brand p { color: var(--on-dark-2); max-width: 30ch; font-size: var(--step-1); line-height: 1.4; }
+  .footer-logo { border-radius: var(--radius); }
+  .footer-mail { font-family: var(--font-mono); font-size: 0.92rem; display: inline-flex; align-items: center; min-height: 44px; background-position: 0 calc(50% + 0.7em) !important; }
+  .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-6); }
+  .footer-h { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: var(--s-3); }
+  .footer-cols a {
+    display: inline-flex; align-items: center; min-height: 40px;
+    color: var(--on-dark); text-decoration: none;
+    background: linear-gradient(var(--green), var(--green)) 0 calc(100% - 8px) / 0 1.5px no-repeat;
+    transition: background-size 0.35s var(--ease-out);
+  }
+  .footer-cols a:hover { background-size: 100% 1.5px; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); padding-top: var(--s-5); font-size: 0.85rem; color: var(--on-dark-2); }
+  @media (max-width: 767px) {
+    .footer-top { grid-template-columns: 1fr; gap: var(--s-7); }
+    .footer-cols { grid-template-columns: 1fr 1fr; }
+  }
+</style>

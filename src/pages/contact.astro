@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../content/site';
+---
+<Base title="Contact" description="Contact Exopy about RAG Engine, Slack Engine, partnerships, careers or press.">
+  <section class="page-hero contact">
+    <div class="wrap grid">
+      <div class="c-intro" data-enter>
+        <h1 class="h1" style="--i:0">Tell us what your organization needs.</h1>
+        <p class="lede" style="--i:1">Questions about RAG Engine or Slack Engine, partnership ideas, press or careers: write to us and a person at Exopy will read it.</p>
+        <dl class="c-facts" style="--i:2">
+          <div><dt>Email</dt><dd><a class="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Products</dt><dd>Both engines are in development. We can tell you where each one stands.</dd></div>
+        </dl>
+      </div>
+      <div class="c-form"><ContactForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { padding-bottom: var(--section); }
+  .contact .grid { align-items: start; }
+  .c-intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-5); position: sticky; top: calc(var(--nav-h) + 2rem); }
+  .c-intro .h1 { font-size: var(--step-4); }
+  .c-form { grid-column: 7 / -1; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-l); padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+  .c-facts { display: grid; gap: var(--s-4); margin-top: var(--s-4); border-top: 1px solid var(--rule); padding-top: var(--s-5); }
+  .c-facts dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .c-facts dd { margin: var(--s-1) 0 0; color: var(--ink-2); }
+  @media (max-width: 1023px) { .c-intro, .c-form { grid-column: 1 / -1; } .c-intro { position: static; } }
+</style>

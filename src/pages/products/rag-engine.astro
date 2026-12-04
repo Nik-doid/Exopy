@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import RetrievalTrace from '../../components/RetrievalTrace.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import Status from '../../components/Status.astro';
+import Needed from '../../components/Needed.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import { products, needed, useCases } from '../../content/site';
+const rag = products['rag-engine'];
+const apps = useCases.filter((u) => u.product === 'rag-engine');
+
+const audience = [
+  { t: 'People teams', b: 'Handbooks, leave and benefits policies, onboarding material.' },
+  { t: 'Operations and finance', b: 'Procedures, expense rules, supplier and process documentation.' },
+  { t: 'Support and service', b: 'Product documentation, internal guides and past decisions.' },
+  { t: 'IT and internal tools', b: 'How-to guides, access requests and system documentation.' },
+];
+
+const faq = [
+  { q: 'Is RAG Engine available today?', a: 'Not yet. RAG Engine is in development. <a href="/contact?inquiry=rag-engine">Get in touch</a> and we will keep you informed.' },
+  { q: 'What is retrieval-augmented generation?', a: 'A technique in which an AI model first retrieves relevant passages from a set of documents and then writes its answer from those passages, rather than from its general training alone. It lets the answer reflect your organization’s own material and point to where it came from.' },
+  { q: 'Which file types and data sources will it support?', a: 'We have not published this yet. Tell us what your documents look like and where they live, and we will tell you where RAG Engine stands.' },
+  { q: 'How does it relate to Slack Engine?', a: 'Slack Engine answers from the same knowledge bases RAG Engine uses, so the knowledge you prepare serves people both on the web and inside Slack. <a href="/products/slack-engine">More about Slack Engine</a>.' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `Exopy ${rag.name}`,
+  applicationCategory: 'BusinessApplication',
+  description: rag.summary,
+  publisher: { '@type': 'Organization', name: 'Exopy' },
+};
+---
+<Base title="RAG Engine" description="RAG Engine answers questions from your organization’s own documents and shows the source of every answer. Exopy’s flagship engine, in development." jsonLd={[ld]}>
+  <section class="rag-hero">
+    <div class="wrap">
+      <div class="rag-hero-head" data-enter>
+        <p class="rag-meta" style="--i:0"><span class="flag-tag">Flagship</span><Status /></p>
+        <h1 class="rag-title" style="--i:1">RAG Engine</h1>
+        <p class="rag-line" style="--i:2">Ask a question. Get an answer from your own documents, <mark class="hl hl-anim">with the source attached.</mark></p>
+        <div class="actions" style="--i:3">
+          <a class="btn" href="/contact?inquiry=rag-engine">Talk to us about RAG Engine <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="#how">How it works</a>
+        </div>
+      </div>
+      <div class="rag-hero-visual">
+        <RetrievalTrace layout="wide" id="rag-trace" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problem">
+    <div class="wrap grid">
+      <h2 id="problem" class="h2 q split-h">What problem does RAG Engine address?</h2>
+      <div class="prose split-b">
+        <p>Most organizations already have the answers to their everyday questions written down: in handbooks, policies, guides and wikis. The trouble is finding the right passage, in the current version, at the moment someone needs it.</p>
+        <p>General-purpose AI chat tools do not know your documents, and an answer without a source is hard to trust. RAG Engine is built to answer from your own material and to show which document each answer came from, so people can check it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title" class="h2 q">How does retrieval-augmented generation work?</h2>
+        <p>The general technique behind RAG Engine, in four steps. RAG Engine’s own architecture will be documented as it is finalized.</p>
+      </div>
+      <Pipeline />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="who" class="h2 q">Who is RAG Engine for?</h2>
+        <p>Organizations whose people spend time looking for answers that already exist in their documents. It is intended for teams like these.</p>
+      </div>
+      <ul role="list" class="audience">
+        {audience.map((a) => (
+          <li><h3 class="h4">{a.t}</h3><p>{a.b}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="caps">
+    <div class="wrap grid">
+      <div class="split-h">
+        <h2 id="caps" class="h2 q q-deep">What does RAG Engine do?</h2>
+      </div>
+      <div class="split-b caps">
+        <ul role="list" class="cap-confirmed">
+          <li>
+            <Icon name="check" size={22} />
+            <div><h3 class="h4">Answers from your own documents</h3><p>Questions in plain language, answered from the material your organization provides.</p></div>
+          </li>
+          <li>
+            <Icon name="check" size={22} />
+            <div><h3 class="h4">Shows the source of every answer</h3><p>Each answer names the document it came from, so people can open it and check.</p></div>
+          </li>
+          <li>
+            <Icon name="check" size={22} />
+            <div><h3 class="h4">Shares its knowledge bases with Slack Engine</h3><p>The same knowledge serves people inside Slack.</p></div>
+          </li>
+        </ul>
+        <Needed text={needed.ragCapabilities} />
+        <Needed text={needed.ragWhere} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="apps" class="h2 q">Where could RAG Engine fit?</h2>
+        <p>Applications it is designed for. These describe intended use, not existing deployments.</p>
+      </div>
+      <ul role="list" class="apps">
+        {apps.map((u) => (
+          <li>
+            <h3 class="h3">{u.title}</h3>
+            <p>{u.approach}</p>
+            <a class="link arrow-link" href={`/solutions#${u.id}`}>Read the use case <Icon name="arrow" size={16} /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap grid">
+      <h2 id="faq-title" class="h2 split-h">Questions about RAG Engine</h2>
+      <div class="split-b"><Faq items={faq} /></div>
+    </div>
+  </section>
+
+  <CloseCta title="Have documents your people can’t search?" body="Tell us what you keep and what people ask. We will tell you how RAG Engine would handle it." href="/contact?inquiry=rag-engine" label="Talk to us about RAG Engine" />
+</Base>
+
+<style>
+  .rag-hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--section); }
+  .rag-hero-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); align-items: end; margin-bottom: var(--s-8); }
+  .rag-meta { grid-column: 1 / -1; display: flex; gap: var(--s-3); align-items: center; }
+  .flag-tag { font-family: var(--font-mono); font-size: 0.78rem; background: var(--green); color: var(--ink); padding: 0.4em 0.7em; border-radius: var(--radius-s); }
+  .rag-title { grid-column: 1 / span 7; font-size: clamp(3.6rem, 1.6rem + 8.5vw, 10.5rem); font-weight: 800; font-stretch: 75%; line-height: 0.85; letter-spacing: -0.035em; }
+  .rag-line { grid-column: 8 / -1; font-family: var(--font-display); font-weight: 600; font-stretch: 90%; font-size: var(--step-2); line-height: 1.2; letter-spacing: -0.01em; }
+  .rag-hero-head .actions { grid-column: 8 / -1; }
+  @media (prefers-reduced-motion: no-preference) { .rag-hero-visual { animation: enter 1s var(--ease-out) 0.4s both; } }
+  @media (max-width: 1023px) { .rag-title, .rag-line, .rag-hero-head .actions { grid-column: 1 / -1; } }
+
+  .split-h { grid-column: 1 / span 5; align-self: start; }
+  .split-b { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .split-h, .split-b { grid-column: 1 / -1; } }
+
+  .audience { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+  .audience li { border-top: 2px solid var(--ink); padding-top: var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+  .audience p { color: var(--ink-2); font-size: 0.97rem; }
+  @media (max-width: 1023px) { .audience { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 559px) { .audience { grid-template-columns: 1fr; } }
+
+  .caps { display: flex; flex-direction: column; gap: var(--s-5); }
+  .cap-confirmed { display: grid; gap: var(--s-5); margin-bottom: var(--s-3); }
+  .cap-confirmed li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s-4); }
+  .cap-confirmed :global(svg) { color: var(--green-deep); margin-top: 2px; }
+  .cap-confirmed p { color: var(--ink-2); margin-top: var(--s-1); }
+
+  .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+  .apps li { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; padding-top: var(--s-5); border-top: 1px solid var(--rule-strong); }
+  .apps p { color: var(--ink-2); flex: 1; }
+  @media (max-width: 1023px) { .apps { grid-template-columns: 1fr; gap: var(--s-6); } }
+</style>

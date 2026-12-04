@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import RetrievalTrace from '../../components/RetrievalTrace.astro';
+import SlackThread from '../../components/SlackThread.astro';
+import Status from '../../components/Status.astro';
+import Icon from '../../components/Icon.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import { products } from '../../content/site';
+const rag = products['rag-engine'];
+const slack = products['slack-engine'];
+const rows = [
+  { k: 'What it does', rag: 'Answers questions from your documents and shows the source', slack: 'Answers, summarizes, creates tickets and tasks, and routes approvals' },
+  { k: 'Where people use it', rag: null, slack: slack.where },
+  { k: 'Works from', rag: rag.worksFrom, slack: slack.worksFrom },
+  { k: 'Status', rag: rag.status, slack: slack.status },
+];
+---
+<Base title="Products" description="Exopy’s two AI engines: RAG Engine answers from your documents with the source; Slack Engine is an AI agent inside Slack. Both in development.">
+  <section class="page-hero">
+    <div class="wrap" data-enter>
+      <h1 class="h1" style="--i:0">Two engines, one knowledge base.</h1>
+      <p class="lede" style="--i:1">RAG Engine is our flagship: it answers from your documents and shows where each answer came from. Slack Engine puts the same knowledge to work inside Slack.</p>
+    </div>
+  </section>
+
+  <section class="section band-dark prod-rag" aria-labelledby="p-rag">
+    <div class="wrap grid">
+      <div class="prod-copy">
+        <p class="prod-meta"><span class="flag-tag">Flagship</span><Status /></p>
+        <h2 id="p-rag" class="display">{rag.name}</h2>
+        <p class="lede">{rag.oneLine}</p>
+        <p class="muted">{rag.summary}</p>
+        <div class="actions">
+          <a class="btn" href={rag.href}>Explore RAG Engine <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="/contact?inquiry=rag-engine">Ask about RAG Engine</a>
+        </div>
+      </div>
+      <div class="prod-visual"><RetrievalTrace id="products-trace" /></div>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="p-slack">
+    <div class="wrap grid">
+      <div class="prod-copy">
+        <p class="prod-meta"><Status /></p>
+        <h2 id="p-slack" class="h1">{slack.name}</h2>
+        <p class="lede">{slack.oneLine}</p>
+        <p class="muted">{slack.summary}</p>
+        <div class="actions">
+          <a class="btn" href={slack.href}>Explore Slack Engine <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="/contact?inquiry=slack-engine">Ask about Slack Engine</a>
+        </div>
+      </div>
+      <div class="prod-visual"><SlackThread id="products-thread" /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="compare" class="h2 q">Which engine does what?</h2>
+        <p>The two engines share a knowledge base and do different jobs.</p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="compare" tabindex="0">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Attribute</span></th><th scope="col">{rag.name}</th><th scope="col">{slack.name}</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.k}</th>
+                <td>{r.rag ?? <span class="tbc">To be confirmed</span>}</td>
+                <td>{r.slack ?? <span class="tbc">To be confirmed</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CloseCta title="Not sure which engine fits?" body="Describe what your organization needs to find or get done, and we’ll tell you honestly whether either engine is a fit." />
+</Base>
+
+<style>
+  .grid { align-items: center; }
+  .prod-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+  .prod-visual { grid-column: 7 / -1; }
+  .prod-meta { display: flex; gap: var(--s-3); align-items: center; }
+  .flag-tag { font-family: var(--font-mono); font-size: 0.78rem; background: var(--green); color: var(--ink); padding: 0.4em 0.7em; border-radius: var(--radius-s); }
+  .prod-rag .display { font-size: clamp(3rem, 1.8rem + 4.5vw, 6.5rem); }
+  .prod-rag .lede { color: var(--on-dark); }
+  .prod-copy .muted { max-width: 50ch; }
+  @media (max-width: 1023px) { .prod-copy, .prod-visual { grid-column: 1 / -1; } }
+
+  .table-wrap { overflow-x: auto; }
+  .compare { width: 100%; border-collapse: collapse; min-width: 640px; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: var(--s-5) var(--s-4) var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+  .compare thead th { font-family: var(--font-display); font-weight: 760; font-stretch: 84%; font-size: var(--step-2); letter-spacing: -0.02em; border-bottom: 2px solid var(--ink); }
+  .compare tbody th { font-family: var(--font-mono); font-weight: 400; font-size: 0.8rem; color: var(--muted); width: 22%; padding-top: calc(var(--s-5) + 0.2em); }
+  .compare td { width: 39%; color: var(--ink-2); }
+  .tbc { font-family: var(--font-mono); font-size: 0.8rem; color: var(--warning); border: 1px dashed currentColor; padding: 0.2em 0.5em; border-radius: var(--radius-s); }
+</style>

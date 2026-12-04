@@ -1,0 +1,16 @@
+---
+// Small authored icon set: one 1.75 stroke, round caps.
+interface Props { name: 'arrow' | 'chevron' | 'menu' | 'close' | 'replay' | 'check' | 'doc' | 'external'; size?: number; label?: string }
+const { name, size = 18, label } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  arrow: 'M4 12h15M13 6l6 6-6 6',
+  chevron: 'M6 9l6 6 6-6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  replay: 'M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  doc: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+};
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label}><path d={paths[name]} /></svg>

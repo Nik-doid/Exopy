@@ -1,0 +1,101 @@
+---
+import Icon from './Icon.astro';
+import { inquiryTypes, site } from '../content/site';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+<form class="cform" data-contact-form data-endpoint={endpoint} data-email={site.email} novalidate>
+  <div class="row two">
+    <div class="field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err" />
+      <p class="err" id="cf-name-err" data-err></p>
+    </div>
+    <div class="field">
+      <label for="cf-email">Work email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err" />
+      <p class="err" id="cf-email-err" data-err></p>
+    </div>
+  </div>
+  <div class="row two">
+    <div class="field">
+      <label for="cf-company">Company or organization</label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-company-err" />
+      <p class="err" id="cf-company-err" data-err></p>
+    </div>
+    <div class="field">
+      <label for="cf-inquiry">What is it about?</label>
+      <div class="select">
+        <select id="cf-inquiry" name="inquiry" required aria-describedby="cf-inquiry-err">
+          <option value="">Choose one</option>
+          {inquiryTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+        </select>
+        <Icon name="chevron" size={18} />
+      </div>
+      <p class="err" id="cf-inquiry-err" data-err></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="6" required minlength="20" maxlength="5000" aria-describedby="cf-message-hint cf-message-err"></textarea>
+    <p class="hint" id="cf-message-hint">What does your organization need to find or get done? At least 20 characters.</p>
+    <p class="err" id="cf-message-err" data-err></p>
+  </div>
+  <div class="field check">
+    <input id="cf-consent" name="consent" type="checkbox" required aria-describedby="cf-consent-err" />
+    <label for="cf-consent">I agree that Exopy may use these details to reply to my inquiry.</label>
+    <p class="err" id="cf-consent-err" data-err></p>
+  </div>
+  <!-- Honeypot: hidden from people, filled by some bots. -->
+  <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+
+  <div class="submit-row">
+    <button class="btn" type="submit" data-submit>
+      <span data-submit-label>{endpoint ? 'Send message' : 'Write the email'}</span>
+      <Icon name="arrow" />
+    </button>
+    {!endpoint && <p class="hint">This opens your email app with your message filled in, addressed to {site.email}.</p>}
+  </div>
+  <div class="status" role="status" aria-live="polite" data-status hidden></div>
+</form>
+
+<script>
+  import { initContactForm } from '../scripts/form';
+  initContactForm();
+</script>
+
+<style>
+  .cform { display: grid; gap: var(--s-5); }
+  .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  @media (max-width: 639px) { .row.two { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: var(--s-2); }
+  label { font-weight: 600; font-size: 0.95rem; }
+  input[type='text'], input[type='email'], select, textarea {
+    width: 100%; min-height: 50px; padding: 0.7rem 0.9rem;
+    background: var(--surface); border: 1.5px solid var(--rule-strong); border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
+  input:hover, select:hover, textarea:hover { border-color: var(--muted); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--green-deep); box-shadow: 0 0 0 3px rgb(73 210 87 / 0.35); }
+  [aria-invalid='true'] { border-color: var(--error) !important; }
+  .select { position: relative; }
+  .select select { appearance: none; padding-right: 2.5rem; cursor: pointer; }
+  .select :global(svg) { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--muted); }
+  .hint { font-size: 0.85rem; color: var(--muted); }
+  .err { font-size: 0.88rem; color: var(--error); font-weight: 500; }
+  .err:empty { display: none; }
+  .check { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--s-3); align-items: start; }
+  .check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--green-deep); cursor: pointer; }
+  .check label { font-weight: 400; color: var(--ink-2); cursor: pointer; }
+  .check .err { grid-column: 2; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-2); }
+  .submit-row .hint { max-width: 40ch; }
+  .btn[aria-busy='true'] { opacity: 0.7; cursor: progress; }
+  .status { padding: var(--s-4) var(--s-5); border-radius: var(--radius); border: 1.5px solid; }
+  .status[data-kind='success'] { border-color: var(--success); background: var(--green-tint); }
+  .status[data-kind='error'] { border-color: var(--error); background: rgb(179 54 31 / 0.06); }
+  .status[data-kind='info'] { border-color: var(--rule-strong); background: var(--surface); }
+  .status :global(strong) { display: block; margin-bottom: var(--s-1); }
+  .status :global(a) { color: var(--green-deep); }
+</style>

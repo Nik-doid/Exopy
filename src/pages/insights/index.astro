@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+const topics = ['Announcements', 'Product updates', 'Engineering', 'AI and knowledge work'];
+---
+<Base title="Insights" description="Announcements, product updates and engineering perspectives from Exopy.">
+  <section class="page-hero">
+    <div class="wrap" data-enter>
+      <h1 class="h1" style="--i:0">Insights</h1>
+      <p class="lede" style="--i:1">Announcements, product updates and engineering notes from the people building RAG Engine and Slack Engine.</p>
+    </div>
+  </section>
+
+  <section class="section posts-section" aria-label="Articles">
+    <div class="wrap">
+      {posts.length > 0 ? (
+        <ul role="list" class="posts">
+          {posts.map((p) => (
+            <li>
+              <a href={`/insights/${p.id}`} class="post">
+                <span class="meta">{p.data.category} · <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>{p.data.draft && ' · Draft'}</span>
+                <span class="h3 post-title">{p.data.title}</span>
+                <span class="post-desc">{p.data.description}</span>
+                <span class="post-go" aria-hidden="true"><Icon name="arrow" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty">
+          <div class="empty-mark" aria-hidden="true">¿?</div>
+          <div class="empty-copy">
+            <h2 class="h2">Nothing published yet.</h2>
+            <p>The first articles are being written. They will cover:</p>
+            <ul role="list" class="topics">{topics.map((t) => <li>{t}</li>)}</ul>
+            <div class="actions"><a class="btn btn-secondary" href="/contact?inquiry=press">Press inquiries</a></div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .posts-section { padding-top: 0; }
+  .posts { border-top: 2px solid var(--ink); }
+  .post { position: relative; display: grid; grid-template-columns: 220px 1fr; gap: var(--s-2) var(--s-6); padding: var(--s-6) var(--s-8) var(--s-6) 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .post .meta { grid-row: span 2; padding-top: 0.4em; }
+  .post-desc { color: var(--ink-2); max-width: 60ch; }
+  .post-go { position: absolute; right: 0; top: var(--s-6); transition: transform 0.3s var(--ease-out); }
+  .post:hover .post-title { color: var(--green-deep); }
+  .post:hover .post-go { transform: translateX(4px); }
+  @media (max-width: 767px) { .post { grid-template-columns: 1fr; padding-right: var(--s-7); } .post .meta { grid-row: auto; } }
+  .empty { display: grid; grid-template-columns: auto 1fr; gap: var(--s-8); align-items: center; border-top: 2px solid var(--ink); padding-top: var(--s-8); }
+  .empty-mark { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(6rem, 4rem + 8vw, 13rem); line-height: 0.8; color: var(--green); }
+  .empty-copy { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  .empty-copy p { color: var(--ink-2); }
+  .topics { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .topics li { font-size: 0.9rem; padding: 0.35em 0.8em; border: 1px solid var(--rule-strong); border-radius: var(--radius); }
+  @media (max-width: 767px) { .empty { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

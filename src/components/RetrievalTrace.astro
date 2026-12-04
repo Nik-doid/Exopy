@@ -1,0 +1,195 @@
+---
+/**
+ * The Retrieval Trace: Exopy's signature visual. It plays out, once, what
+ * retrieval-augmented generation does: a question, the documents it is checked
+ * against, the passages that match, and an answer that names its sources.
+ * The example content is illustrative and labelled as such.
+ * Without JavaScript, or with reduced motion, it shows its finished state.
+ */
+import Icon from './Icon.astro';
+interface Doc { name: string; meta: string; passage?: string }
+interface Props {
+  layout?: 'compact' | 'wide';
+  question?: string;
+  docs?: Doc[];
+  answer?: string;
+  sources?: string[];
+  id?: string;
+}
+const {
+  layout = 'compact',
+  id = 'trace',
+  question = 'How many days of annual leave do part-time staff get?',
+  docs = [
+    { name: 'Employee handbook 2026', meta: 'PDF · 48 pages', passage: 'Part-time staff receive annual leave pro rata to their contracted hours.' },
+    { name: 'Travel and expenses', meta: 'PDF · 12 pages' },
+    { name: 'Leave policy v3', meta: 'DOCX · 6 pages', passage: 'Entitlement is calculated on a full-time year of 25 days.' },
+    { name: 'IT onboarding guide', meta: 'Wiki page' },
+    { name: 'Office FAQ', meta: 'Wiki page' },
+  ],
+  answer = 'Part-time staff get annual leave pro rata to their contracted hours, based on a 25-day full-time year. Someone working three days a week gets 15 days.',
+  sources = ['Employee handbook 2026, p. 14', 'Leave policy v3, section 2.1'],
+} = Astro.props;
+const words = answer.split(' ');
+---
+<figure class:list={['trace', `trace-${layout}`]} data-trace aria-labelledby={`${id}-desc`}>
+  <div class="trace-bar">
+    <span class="trace-title">RAG Engine</span>
+    <span class="trace-tag">Illustrative example</span>
+    <button class="trace-replay" type="button" data-trace-replay aria-label="Replay the example">
+      <Icon name="replay" size={16} /> <span>Replay</span>
+    </button>
+  </div>
+
+  <div class="trace-body">
+    <svg class="trace-lines" aria-hidden="true" data-trace-lines></svg>
+
+    <div class="t-question" data-node="q">
+      <p class="t-label">Question</p>
+      <p class="t-q-text"><span class="t-q-ghost" aria-hidden="true">{question}</span><span class="t-q-live"><span data-trace-type>{question}</span><span class="t-caret" aria-hidden="true"></span></span></p>
+    </div>
+
+    <ol class="t-docs" role="list" aria-label="Documents searched">
+      {docs.map((d, i) => (
+        <li class:list={['t-doc', { 't-hit': d.passage }]} data-node={`d${i}`} data-doc>
+          <span class="t-doc-icon"><Icon name="doc" size={18} /></span>
+          <span class="t-doc-text">
+            <span class="t-doc-name">{d.name}</span>
+            <span class="t-doc-meta">{d.meta}</span>
+            {d.passage && <span class="t-passage">“{d.passage}”</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="t-answer" data-node="a">
+      <p class="t-label">Answer</p>
+      <p class="t-a-text">{words.map((w) => <span class="t-w">{w} </span>)}</p>
+      <ul role="list" class="t-sources" aria-label="Sources">
+        {sources.map((s) => <li class="t-source"><Icon name="doc" size={14} /> {s}</li>)}
+      </ul>
+    </div>
+  </div>
+  <figcaption id={`${id}-desc`} class="sr-only">
+    Illustrative example of RAG Engine. Question: {question} Documents searched: {docs.map((d) => d.name).join(', ')}. Answer: {answer} Sources: {sources.join('; ')}.
+  </figcaption>
+</figure>
+
+<script>
+  import { initTraces } from '../scripts/trace';
+  initTraces();
+</script>
+
+<style>
+  .trace {
+    --t-bg: var(--surface); --t-fg: var(--ink); --t-muted: var(--muted); --t-rule: var(--rule);
+    --t-tile: var(--paper); --t-line: rgb(15 19 16 / 0.22); --t-hit-bg: var(--green-tint);
+    position: relative;
+    background: var(--t-bg); color: var(--t-fg);
+    border: 1px solid var(--t-rule); border-radius: var(--radius-l);
+    box-shadow: 0 30px 60px -40px rgb(15 19 16 / 0.35);
+    overflow: hidden;
+  }
+  :global(.band-dark) .trace {
+    --t-bg: var(--graphite-2); --t-fg: var(--on-dark); --t-muted: var(--on-dark-2); --t-rule: var(--rule-dark);
+    --t-tile: #262e27; --t-line: rgb(237 239 233 / 0.22); --t-hit-bg: rgb(73 210 87 / 0.14);
+    box-shadow: none;
+  }
+  .trace-bar {
+    display: flex; align-items: center; gap: var(--s-3);
+    padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5);
+    border-bottom: 1px solid var(--t-rule);
+  }
+  .trace-title { font-family: var(--font-display); font-weight: 760; font-stretch: 84%; font-size: 1.05rem; }
+  .trace-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--t-muted); border: 1px solid var(--t-rule); padding: 0.15em 0.55em; border-radius: var(--radius-s); }
+  .trace-replay {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em;
+    min-height: 40px; padding: 0 0.8rem; border-radius: var(--radius);
+    background: transparent; border: 1px solid var(--t-rule); color: var(--t-fg); font-size: 0.85rem; font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .trace-replay:hover { background: var(--t-tile); }
+  .trace-replay:active { transform: scale(0.97); }
+  .trace-replay[disabled] { opacity: 0.45; cursor: default; }
+  .trace-replay :global(svg) { transition: transform 0.5s var(--ease-out); }
+  .trace-replay:hover :global(svg) { transform: rotate(-200deg); }
+
+  .trace-body { position: relative; display: grid; gap: var(--s-5) var(--s-6); padding: var(--s-5); }
+  .trace-compact .trace-body { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-areas: 'q q' 'd a'; }
+  .trace-wide .trace-body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'q d a'; align-items: center; padding: var(--s-7) var(--s-6); column-gap: var(--s-8); }
+  .t-question { grid-area: q; position: relative; z-index: 1; }
+  .t-docs { grid-area: d; position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-2); list-style: none; padding: 0 0 0 22px; }
+  @media (min-width: 1024px) { .trace-wide .t-docs { padding-left: 0; } }
+  .t-answer { grid-area: a; position: relative; z-index: 1; align-self: center; }
+  .trace-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
+
+  .t-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--t-muted); margin-bottom: var(--s-2); }
+  .t-question { padding: var(--s-4); background: var(--t-tile); border-radius: var(--radius); }
+  .t-q-text { display: grid; font-size: 1.08rem; line-height: 1.4; font-weight: 500; }
+  .t-q-ghost, .t-q-live { grid-area: 1 / 1; }
+  .t-q-ghost { visibility: hidden; }
+  .trace-wide .t-q-text { font-size: var(--step-1); }
+  .t-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--green); opacity: 0; }
+  .trace[data-typing] .t-caret { opacity: 1; animation: blink 0.9s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .t-doc {
+    display: flex; gap: var(--s-3); align-items: flex-start;
+    padding: 0.55rem 0.7rem; border-radius: var(--radius);
+    border: 1px solid var(--t-rule); background: var(--t-bg);
+    transition: opacity 0.4s, background-color 0.5s, border-color 0.5s, transform 0.5s var(--ease-out);
+  }
+  .t-doc-icon { color: var(--t-muted); padding-top: 1px; flex: none; }
+  .t-doc-text { display: flex; flex-direction: column; min-width: 0; }
+  .t-doc-name { font-weight: 600; font-size: 0.88rem; line-height: 1.3; }
+  .t-doc-meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--t-muted); }
+  .t-passage {
+    display: block; font-size: 0.8rem; line-height: 1.4; color: var(--t-fg); margin-top: 0.35rem;
+    background: linear-gradient(rgb(73 210 87 / 0.45), rgb(73 210 87 / 0.45)) 0 88% / 100% 0.45em no-repeat;
+    transition: background-size 0.7s var(--ease-out) 0.25s, opacity 0.4s;
+  }
+  .t-hit { border-color: var(--green); background: var(--t-hit-bg); }
+  .t-hit .t-doc-icon { color: var(--green-deep); }
+  :global(.band-dark) .t-hit .t-doc-icon { color: var(--green); }
+
+  .t-a-text { font-size: 1rem; line-height: 1.55; }
+  .trace-wide .t-a-text { font-size: var(--step-1); line-height: 1.5; }
+  .t-w { transition: opacity 0.35s, filter 0.35s; }
+  .t-sources { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); list-style: none; padding: 0; }
+  .t-source {
+    display: inline-flex; align-items: center; gap: 0.35em;
+    font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.2;
+    padding: 0.35em 0.6em; border-radius: var(--radius-s);
+    background: var(--green); color: var(--ink);
+    transition: opacity 0.35s, transform 0.45s var(--ease-out);
+  }
+
+  /* Lines are drawn by script into the SVG. */
+  .trace :global(.t-line) { fill: none; stroke: var(--t-line); stroke-width: 1.25; transition: stroke-dashoffset 0.6s var(--ease-in-out), stroke 0.4s; }
+  .trace :global(.t-line.is-hit) { stroke: var(--green); stroke-width: 2; }
+
+  /* Pre-play state (set by script before the sequence). */
+  .trace[data-state='ready'] .t-doc { opacity: 0.45; }
+  .trace[data-state='ready'] .t-hit { background: var(--t-bg); border-color: var(--t-rule); }
+  .trace[data-state='ready'] .t-hit .t-doc-icon { color: var(--t-muted); }
+  .trace[data-state='ready'] .t-passage { background-size: 0 0.45em; opacity: 0; }
+  .trace[data-state='ready'] .t-w { opacity: 0; filter: blur(3px); }
+  .trace[data-state='ready'] .t-source { opacity: 0; transform: translateY(6px); }
+  .trace .t-doc.is-scanned { opacity: 1; }
+  .trace .t-doc.is-matched { opacity: 1; background: var(--t-hit-bg); border-color: var(--green); }
+  .trace .t-doc.is-matched .t-doc-icon { color: var(--green-deep); }
+  :global(.band-dark) .trace .t-doc.is-matched .t-doc-icon { color: var(--green); }
+  .trace .t-doc.is-matched .t-passage { background-size: 100% 0.45em; opacity: 1; }
+  .trace .t-w.is-on { opacity: 1; filter: none; }
+  .trace .t-source.is-on { opacity: 1; transform: none; }
+
+  @media (max-width: 1023px) {
+    .trace-wide .trace-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'q q' 'd a'; padding: var(--s-5); column-gap: var(--s-6); }
+  }
+  @media (max-width: 639px) {
+    .trace-compact .trace-body, .trace-wide .trace-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'q' 'd' 'a'; padding: var(--s-4); row-gap: var(--s-6); }
+    .trace-replay span { display: none; }
+    .trace-replay { width: 40px; padding: 0; justify-content: center; }
+    .t-answer { padding-top: var(--s-2); }
+  }
+</style>

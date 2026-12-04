@@ -1,0 +1,29 @@
+---
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((it) => (
+    <details>
+      <summary><span>{it.q}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+      <p set:html={it.a} />
+    </details>
+  ))}
+</div>
+<style>
+  .faq { border-top: 1px solid var(--rule); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-5);
+    padding: var(--s-5) 0; font-family: var(--font-display); font-weight: 720; font-stretch: 88%; font-size: var(--step-1); line-height: 1.2;
+    min-height: 44px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover span:first-child { color: var(--green-deep); }
+  .faq-plus { position: relative; width: 16px; height: 16px; flex: none; }
+  .faq-plus::before, .faq-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease-out); }
+  .faq-plus::after { transform: rotate(90deg); }
+  details[open] .faq-plus::after { transform: rotate(0); }
+  details p { padding: 0 0 var(--s-5); max-width: 64ch; color: var(--ink-2); }
+  details :global(a) { color: var(--green-deep); }
+</style>

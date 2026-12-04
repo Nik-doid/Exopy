@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="The page you were looking for does not exist." noindex>
+  <section class="nf">
+    <div class="wrap nf-grid" data-enter>
+      <p class="nf-mark" aria-hidden="true" style="--i:0">¿?</p>
+      <div style="--i:1">
+        <h1 class="h1">This page doesn’t exist.</h1>
+        <p class="lede">The link may be old, or the address mistyped. These pages do exist:</p>
+        <div class="actions">
+          <a class="btn" href="/">Go to the home page <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="/products">See the products</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: var(--section); }
+  .nf-grid { display: grid; grid-template-columns: auto 1fr; gap: var(--s-8); align-items: center; }
+  .nf-grid > div { display: flex; flex-direction: column; gap: var(--s-5); }
+  .nf-mark { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(7rem, 4rem + 10vw, 16rem); line-height: 0.8; color: var(--green); }
+  @media (max-width: 767px) { .nf-grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

@@ -1,0 +1,45 @@
+---
+// Closing call to action, shared by every page. The oversized ¿? pair echoes the logo mark.
+import Icon from './Icon.astro';
+interface Props { title?: string; body?: string; href?: string; label?: string }
+const {
+  title = 'Have a question for us?',
+  body = 'Tell us what your organization needs to find or get done. We read every message and reply by email.',
+  href = '/contact',
+  label = 'Contact Exopy',
+} = Astro.props;
+---
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap close-grid">
+    <div class="close-copy">
+      <h2 id="close-title" class="display">{title}</h2>
+      <p class="lede">{body}</p>
+      <div class="actions"><a class="btn" href={href}>{label} <Icon name="arrow" /></a></div>
+    </div>
+    <div class="close-mark" aria-hidden="true"><span>¿</span><span>?</span></div>
+  </div>
+</section>
+
+<style>
+  .close { padding-block: var(--section); border-top: 1px solid var(--rule); overflow: hidden; }
+  .close-grid { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: var(--s-7); }
+  .close-copy { display: flex; flex-direction: column; gap: var(--s-5); }
+  .close-copy h2 { max-width: 13ch; font-size: clamp(2.6rem, 1.6rem + 3.6vw, 5.2rem); }
+  .close-mark {
+    display: flex; justify-content: center; align-items: center;
+    font-family: var(--font-display); font-weight: 800; font-stretch: 75%;
+    font-size: clamp(9rem, 6rem + 14vw, 22rem); line-height: 0.8; color: var(--green);
+    user-select: none;
+  }
+  .close-mark span:first-child { transform: translateY(0.18em); }
+  .close-mark span:last-child { transform: translateY(-0.12em); margin-left: -0.06em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .close-mark span { transition: transform 0.6s var(--ease-out); }
+    .close:hover .close-mark span:first-child { transform: translateY(0.12em); }
+    .close:hover .close-mark span:last-child { transform: translateY(-0.06em); }
+  }
+  @media (max-width: 767px) {
+    .close-grid { grid-template-columns: 1fr; }
+    .close-mark { order: -1; justify-content: flex-start; font-size: 8rem; }
+  }
+</style>

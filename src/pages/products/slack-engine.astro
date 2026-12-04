@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import SlackThread from '../../components/SlackThread.astro';
+import Status from '../../components/Status.astro';
+import Needed from '../../components/Needed.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import { products, needed, slackCapabilities } from '../../content/site';
+const slack = products['slack-engine'];
+const rag = products['rag-engine'];
+
+const users = [
+  { t: 'Anyone with a question', b: 'Ask in the channel and get an answer from the organization’s knowledge, in the thread.' },
+  { t: 'People who were away', b: 'Get a summary of a long thread or a busy channel.' },
+  { t: 'Teams that field requests', b: 'IT, operations and people teams who receive requests in chat and need them tracked.' },
+  { t: 'Managers who sign things off', b: 'Requests that need approval reach them through a workflow.' },
+];
+
+const faq = [
+  { q: 'Is Slack Engine available today?', a: 'Not yet. Slack Engine is in development. <a href="/contact?inquiry=slack-engine">Get in touch</a> and we will keep you informed.' },
+  { q: 'Does it work with Slack, the messaging app?', a: 'Yes. Slack Engine is an AI agent that works inside Slack workspaces: in channels and threads.' },
+  { q: 'Which ticketing and task tools will it connect to?', a: 'We have not published this yet. Tell us which tools your teams use and we will tell you where Slack Engine stands.' },
+  { q: 'Where do its answers come from?', a: 'From the same knowledge bases RAG Engine uses. <a href="/products/rag-engine">More about RAG Engine</a>.' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `Exopy ${slack.name}`,
+  applicationCategory: 'BusinessApplication',
+  description: slack.summary,
+  publisher: { '@type': 'Organization', name: 'Exopy' },
+};
+---
+<Base title="Slack Engine" description="Slack Engine is an AI agent inside Slack. It answers from your organization’s knowledge, summarizes threads, creates tickets and routes approvals." jsonLd={[ld]}>
+  <section class="sl-hero">
+    <div class="wrap grid">
+      <div class="sl-copy" data-enter>
+        <p style="--i:0"><Status /></p>
+        <h1 class="h1 sl-title" style="--i:1">Slack Engine</h1>
+        <p class="lede" style="--i:2">{slack.oneLine}</p>
+        <div class="actions" style="--i:3">
+          <a class="btn" href="/contact?inquiry=slack-engine">Talk to us about Slack Engine <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href="#capabilities">What it does</a>
+        </div>
+      </div>
+      <div class="sl-visual"><SlackThread full id="slack-thread" /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problem">
+    <div class="wrap grid">
+      <h2 id="problem" class="h2 q split-h">What does Slack Engine aim to solve?</h2>
+      <div class="prose split-b">
+        <p>For many organizations, Slack is where questions get asked and requests get made. That is also where they get lost: the same questions reach the same experts, decisions sink into long threads, and requests that need a ticket or a sign-off depend on someone remembering.</p>
+        <p>Slack Engine works in the channel. It answers from your organization’s knowledge, keeps people up to date on long conversations, and moves requests into tickets, tasks and approvals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="capabilities" aria-labelledby="caps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="caps" class="h2">Four jobs Slack Engine does</h2>
+        <p>The capabilities Slack Engine is being built around.</p>
+      </div>
+      <ol role="list" class="caps">
+        {slackCapabilities.map((c) => (
+          <li><h3 class="h3">{c.title}</h3><p>{c.body}</p></li>
+        ))}
+      </ol>
+      <div class="caps-needed"><Needed text={needed.slackDetails} /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="who" class="h2 q">Who is Slack Engine for?</h2>
+        <p>Organizations that run on Slack, and the people inside them who ask, answer, request and approve.</p>
+      </div>
+      <ul role="list" class="users">
+        {users.map((u) => <li><h3 class="h4">{u.t}</h3><p>{u.b}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="rel">
+    <div class="wrap grid">
+      <h2 id="rel" class="h2 q q-deep split-h">How does it relate to RAG Engine?</h2>
+      <div class="split-b rel">
+        <p class="lede">Slack Engine answers from the same knowledge bases as RAG Engine. Prepare your organization’s knowledge once, and people can reach it on the web and in Slack.</p>
+        <a class="link arrow-link" href={rag.href}>Explore RAG Engine <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap grid">
+      <h2 id="faq-title" class="h2 split-h">Questions about Slack Engine</h2>
+      <div class="split-b"><Faq items={faq} /></div>
+    </div>
+  </section>
+
+  <CloseCta title="Is your team’s work stuck in Slack threads?" body="Tell us how your organization uses Slack today. We will tell you how Slack Engine would fit." href="/contact?inquiry=slack-engine" label="Talk to us about Slack Engine" />
+</Base>
+
+<style>
+  .sl-hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--section); }
+  .sl-hero .grid { align-items: center; }
+  .sl-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+  .sl-title { font-size: clamp(3.2rem, 1.6rem + 5vw, 7rem); line-height: 0.88; font-stretch: 76%; }
+  .sl-visual { grid-column: 7 / -1; }
+  @media (prefers-reduced-motion: no-preference) { .sl-visual { animation: enter 1s var(--ease-out) 0.4s both; } }
+  @media (max-width: 1023px) { .sl-copy, .sl-visual { grid-column: 1 / -1; } }
+
+  .split-h { grid-column: 1 / span 5; align-self: start; }
+  .split-b { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .split-h, .split-b { grid-column: 1 / -1; } }
+
+  .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-8); }
+  .caps li { border-top: 2px solid var(--green); padding-top: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+  .caps p { color: var(--on-dark-2); max-width: 46ch; }
+  .caps-needed { margin-top: var(--s-8); }
+  @media (max-width: 767px) { .caps { grid-template-columns: 1fr; } }
+
+  .users { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+  .users li { border-top: 2px solid var(--ink); padding-top: var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+  .users p { color: var(--ink-2); font-size: 0.97rem; }
+  @media (max-width: 1023px) { .users { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 559px) { .users { grid-template-columns: 1fr; } }
+
+  .rel { display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+  .rel .lede { max-width: 44ch; color: var(--ink); }
+</style>

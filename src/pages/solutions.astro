@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CloseCta from '../components/CloseCta.astro';
+import { products, useCases } from '../content/site';
+const groups = [
+  { product: products['rag-engine'], items: useCases.filter((u) => u.product === 'rag-engine') },
+  { product: products['slack-engine'], items: useCases.filter((u) => u.product === 'slack-engine') },
+];
+---
+<Base title="Solutions" description="The business problems Exopy’s engines are built for: policy and onboarding questions, support answers, answers in Slack, thread summaries, tickets and approvals.">
+  <section class="page-hero">
+    <div class="wrap" data-enter>
+      <h1 class="h1" style="--i:0">Problems worth an engine.</h1>
+      <p class="lede" style="--i:1">Six situations RAG Engine and Slack Engine are designed for. Each describes the intended use of a product in development, not a customer deployment.</p>
+      <nav class="jump" aria-label="Use cases" style="--i:2">
+        {useCases.map((u) => <a href={`#${u.id}`}>{u.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section', { 'band-alt': gi === 1 }]} aria-labelledby={`g-${g.product.slug}`}>
+      <div class="wrap">
+        <div class="group-head">
+          <h2 id={`g-${g.product.slug}`} class="h2">With {g.product.name}</h2>
+          <a class="link arrow-link" href={g.product.href}>About {g.product.name} <Icon name="arrow" size={16} /></a>
+        </div>
+        <ul role="list" class="cases">
+          {g.items.map((u) => (
+            <li class="case" id={u.id}>
+              <h3 class="h3 case-title">{u.title}</h3>
+              <dl class="case-body">
+                <div><dt>The problem</dt><dd>{u.problem}</dd></div>
+                <div><dt>The approach</dt><dd>{u.approach}</dd></div>
+                <div><dt>The value</dt><dd>{u.value}</dd></div>
+              </dl>
+              <a class="btn btn-secondary case-cta" href={`/contact?inquiry=${u.product}`}>Discuss this use case</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <CloseCta title="Have a problem that isn’t listed?" body="These are the situations we design for first. If yours is different, tell us about it." />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-7); }
+  .jump a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .jump a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-1px); }
+  .group-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--s-4); margin-bottom: var(--s-7); padding-bottom: var(--s-5); border-bottom: 2px solid var(--ink); }
+  .cases { display: flex; flex-direction: column; }
+  .case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); padding: var(--s-7) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .case:first-child { padding-top: 0; }
+  .case-title { grid-column: 1 / span 4; }
+  .case-body { grid-column: 5 / span 6; display: grid; gap: var(--s-4); }
+  .case-body dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-1); }
+  .case-body dd { margin: 0; color: var(--ink-2); max-width: 58ch; }
+  .case-cta { grid-column: 11 / -1; justify-self: end; align-self: start; }
+  @media (max-width: 1199px) {
+    .case-title { grid-column: 1 / span 4; }
+    .case-body { grid-column: 5 / -1; }
+    .case-cta { grid-column: 5 / -1; justify-self: start; }
+  }
+  @media (max-width: 767px) { .case-title, .case-body, .case-cta { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { products } from '../content/site';
+const rag = products['rag-engine'];
+const slack = products['slack-engine'];
+---
+<div class="eco">
+  <div class="eco-engines">
+    <a class="eco-engine eco-rag" href={rag.href}>
+      <span class="eco-tag">Flagship</span>
+      <span class="eco-name">{rag.name}</span>
+      <span class="eco-where">Ask a question, get an answer with its source</span>
+      <span class="eco-go" aria-hidden="true"><Icon name="arrow" /></span>
+    </a>
+    <a class="eco-engine eco-slack" href={slack.href}>
+      <span class="eco-name">{slack.name}</span>
+      <span class="eco-where">Answers, summaries, tickets and approvals in Slack</span>
+      <span class="eco-go" aria-hidden="true"><Icon name="arrow" /></span>
+    </a>
+  </div>
+  <div class="eco-base">
+    <span class="eco-base-name">Your organization’s knowledge bases</span>
+    <span class="eco-docs" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </span>
+  </div>
+</div>
+
+<style>
+  .eco { display: flex; flex-direction: column; }
+  .eco-engines { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s-5); }
+  .eco-engine {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-2);
+    padding: var(--s-6); min-height: 220px; border-radius: var(--radius-l);
+    text-decoration: none; border: 1px solid var(--rule);
+    transition: transform 0.35s var(--ease-out), border-color 0.3s;
+  }
+  .eco-engine:hover { transform: translateY(-2px); }
+  .eco-rag { background: var(--graphite); color: var(--on-dark); border-color: var(--graphite); }
+  .eco-slack { background: var(--surface); }
+  .eco-slack:hover { border-color: var(--rule-strong); }
+  /* connector down to the shared base */
+  .eco-engine::after {
+    content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: var(--s-7);
+    background: var(--green);
+  }
+  .eco-tag { align-self: flex-start; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; background: var(--green); color: var(--ink); padding: 0.2em 0.5em; border-radius: var(--radius-s); margin-bottom: var(--s-2); }
+  .eco-name { font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: var(--step-4); line-height: 0.95; letter-spacing: -0.03em; margin-top: auto; }
+  .eco-slack .eco-name { font-size: var(--step-3); }
+  .eco-where { color: var(--muted); max-width: 30ch; }
+  .eco-rag .eco-where { color: var(--on-dark-2); }
+  .eco-go { position: absolute; top: var(--s-6); right: var(--s-6); transition: transform 0.3s var(--ease-out); }
+  .eco-engine:hover .eco-go { transform: translateX(3px); }
+  .eco-base {
+    margin-top: var(--s-7); padding: var(--s-5) var(--s-6);
+    border: 2px solid var(--green); border-radius: var(--radius-l);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap;
+    background: var(--green-tint);
+  }
+  .eco-base-name { font-family: var(--font-display); font-weight: 760; font-stretch: 84%; font-size: var(--step-2); line-height: 1.05; letter-spacing: -0.02em; }
+  .eco-docs { display: flex; gap: 6px; }
+  .eco-docs i { width: 22px; height: 28px; border-radius: 3px; border: 1.5px solid var(--green-deep); background: var(--surface); position: relative; }
+  .eco-docs i::after { content: ''; position: absolute; left: 4px; right: 4px; top: 8px; height: 6px; border-top: 1.5px solid var(--green-deep); border-bottom: 1.5px solid var(--green-deep); opacity: 0.6; }
+  @media (max-width: 767px) {
+    .eco-engines { grid-template-columns: 1fr; gap: var(--s-6); }
+    .eco-engine { min-height: 180px; }
+    .eco-engine.eco-rag::after { height: var(--s-6); }
+    .eco-docs i:nth-child(n + 6) { display: none; }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
+import CloseCta from '../components/CloseCta.astro';
+import { principles, needed } from '../content/site';
+---
+<Base title="About" description="Exopy is a technology company building AI-powered software engines that answer from an organization’s own knowledge and do routine work where people already are.">
+  <section class="page-hero about-hero">
+    <div class="wrap about-grid" data-enter>
+      <h1 class="h1" style="--i:0">We build engines that turn an organization’s knowledge into answers.</h1>
+      <div class="about-mark" aria-hidden="true" style="--i:1"><img src="/mark.png" alt="" width="96" height="112" /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <div class="wrap grid">
+      <h2 id="what" class="h2 q split-h">What is Exopy?</h2>
+      <div class="prose split-b">
+        <p>Exopy is a technology company that develops AI-powered software engines for businesses and other organizations. An engine, in our sense, is a focused piece of software that does one job well and draws on a shared foundation: your organization’s own knowledge.</p>
+        <p>We are building two. <a href="/products/rag-engine">RAG Engine</a>, our flagship, answers questions from your documents and shows the source. <a href="/products/slack-engine">Slack Engine</a> brings that knowledge, along with summaries, tickets and approvals, into Slack.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="why">
+    <div class="wrap grid">
+      <h2 id="why" class="h2 q q-deep split-h">Why does Exopy exist?</h2>
+      <div class="prose split-b">
+        <p>Organizations write a great deal down, and still the same questions get asked and the same requests get chased. The knowledge is there; it is just hard to reach at the moment someone needs it.</p>
+        <p>That is the moment we design for: a question, and the answer that should follow it. We want the distance between the two to be short, and we want the answer to show where it came from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="approach" class="h2">Our approach to technology</h2>
+        <p>The commitments behind both engines. Both draw on one shared knowledge foundation, and future Exopy engines will build on it too.</p>
+      </div>
+      <ul role="list" class="principles">
+        {principles.map((p) => <li><h3 class="h3">{p.title}</h3><p>{p.body}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="people">
+    <div class="wrap grid">
+      <h2 id="people" class="h2 split-h">The company and the team</h2>
+      <div class="split-b needed-stack">
+        <Needed text={needed.history} />
+        <Needed text={needed.team} />
+      </div>
+    </div>
+  </section>
+
+  <CloseCta />
+</Base>
+
+<style>
+  .about-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-7); }
+  .about-hero .h1 { max-width: 18ch; }
+  .about-mark img { width: clamp(64px, 4rem + 4vw, 132px); height: auto; }
+  .split-h { grid-column: 1 / span 5; align-self: start; }
+  .split-b { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .split-h, .split-b { grid-column: 1 / -1; } }
+  .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); }
+  .principles li { border-top: 2px solid var(--ink); padding-top: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+  .principles p { color: var(--ink-2); max-width: 46ch; }
+  @media (max-width: 767px) { .principles { grid-template-columns: 1fr; gap: var(--s-7); } .about-mark { display: none; } }
+  .needed-stack { display: flex; flex-direction: column; gap: var(--s-4); }
+</style>

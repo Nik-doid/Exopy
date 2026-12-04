@@ -1,0 +1,76 @@
+---
+/**
+ * How retrieval-augmented generation works, at concept level. This describes the
+ * general technique, not RAG Engine's internal architecture (not yet published).
+ */
+const steps = [
+  { k: 'Documents', t: 'Your documents', b: 'Policies, handbooks, guides and other files your organization already keeps.' },
+  { k: 'Index', t: 'Indexed for search', b: 'Documents are split into passages and indexed so they can be found by meaning, not only by keyword.' },
+  { k: 'Retrieve', t: 'Relevant passages found', b: 'When someone asks a question, the passages most related to it are retrieved.' },
+  { k: 'Answer', t: 'Answer with its source', b: 'A language model writes the answer from those passages, and the answer names where it came from.' },
+];
+---
+<div class="pipe" data-pipe>
+  <ol class="pipe-list" role="list">
+    {steps.map((s, i) => (
+      <li class="pipe-step" style={`--i:${i}`}>
+        <div class="pipe-node" aria-hidden="true"><span class="pipe-k">{s.k}</span></div>
+        <h3 class="h4">{s.t}</h3>
+        <p>{s.b}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .pipe-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); position: relative; }
+  .pipe-step { position: relative; display: flex; flex-direction: column; gap: var(--s-3); }
+  .pipe-node {
+    position: relative; height: 56px; display: flex; align-items: center;
+  }
+  .pipe-k {
+    position: relative; z-index: 1;
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 0.5em 0.8em; border-radius: var(--radius); border: 1px solid currentColor;
+    background: var(--paper);
+  }
+  :global(.band-dark) .pipe-k { background: var(--graphite); }
+  .pipe-step:last-child .pipe-k { background: var(--green); color: var(--ink); border-color: var(--green); }
+  /* connector to the next step */
+  .pipe-step:not(:last-child) .pipe-node::after {
+    content: ''; position: absolute; left: 0; right: calc(var(--s-6) * -1); top: 50%; height: 1.5px;
+    background: linear-gradient(90deg, currentColor 50%, transparent 0) 0 0 / 8px 1.5px repeat-x;
+    opacity: 0.4;
+  }
+  .pipe-step:not(:last-child) .pipe-node::before {
+    content: ''; position: absolute; z-index: 2; top: calc(50% - 4px); left: 0; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pipe-step:not(:last-child) .pipe-node::before { animation: travel 3.2s var(--ease-in-out) 3 both; animation-delay: calc(var(--i) * 0.8s); }
+    :global([data-pipe]:not(.is-visible)) .pipe-node::before { animation-play-state: paused !important; }
+    @keyframes travel {
+      0% { left: 0; opacity: 0; }
+      10% { opacity: 1; }
+      55% { opacity: 1; }
+      65%, 100% { left: calc(100% + var(--s-6)); opacity: 0; }
+    }
+  }
+  .pipe-step p { font-size: 0.95rem; color: var(--ink-2); }
+  :global(.band-dark) .pipe-step p { color: var(--on-dark-2); }
+  @media (max-width: 1023px) {
+    .pipe-list { grid-template-columns: 1fr 1fr; row-gap: var(--s-7); }
+    .pipe-step:nth-child(2) .pipe-node::after, .pipe-step:nth-child(2) .pipe-node::before { display: none; }
+  }
+  @media (max-width: 559px) {
+    .pipe-list { grid-template-columns: 1fr; row-gap: var(--s-6); }
+    .pipe-step .pipe-node::after, .pipe-step .pipe-node::before { display: none !important; }
+  }
+</style>
+
+<script>
+  // Pause the travelling pulses when the diagram is off screen.
+  const els = document.querySelectorAll('[data-pipe]');
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-visible', e.isIntersecting)));
+  els.forEach((el) => io.observe(el));
+</script>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  publisher: { '@type': 'Organization', name: 'Exopy' },
+  ...(post.data.author ? { author: { '@type': 'Person', name: post.data.author } } : {}),
+};
+---
+<Base title={post.data.title} description={post.data.description} ogType="article" jsonLd={[ld]} noindex={post.data.draft}>
+  <article class="article">
+    <header class="wrap a-head" data-enter>
+      <a class="link arrow-link back" href="/insights" style="--i:0"><span class="flip"><Icon name="arrow" size={16} /></span> All insights</a>
+      <p class="meta" style="--i:1">{post.data.category} · <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>{post.data.author && ` · ${post.data.author}`}</p>
+      <h1 class="h1" style="--i:2">{post.data.title}</h1>
+      <p class="lede" style="--i:3">{post.data.description}</p>
+    </header>
+    <div class="wrap">
+      <div class="a-body prose"><Content /></div>
+    </div>
+  </article>
+  <CloseCta />
+</Base>
+
+<style>
+  .article { padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--section); }
+  .a-head { display: flex; flex-direction: column; gap: var(--s-4); margin-bottom: var(--s-8); max-width: min(100% - 2 * var(--gutter), 960px); }
+  .a-head .h1 { max-width: 20ch; }
+  .back { align-self: flex-start; }
+  .flip { display: inline-flex; transform: scaleX(-1); }
+  .a-body { margin-inline: auto; font-size: 1.08rem; line-height: 1.7; }
+  .a-body :global(h2) { font-size: var(--step-2); margin-top: var(--s-7); }
+  .a-body :global(h3) { font-size: var(--step-1); margin-top: var(--s-6); }
+  .a-body :global(ul), .a-body :global(ol) { padding-left: 1.2em; }
+  .a-body :global(li::marker) { color: var(--green-deep); }
+  .a-body :global(blockquote) { border-left: 0; padding: var(--s-4) 0; font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; font-stretch: 90%; line-height: 1.25; }
+  .a-body :global(pre) { background: var(--graphite) !important; color: var(--on-dark); padding: var(--s-5); border-radius: var(--radius); overflow-x: auto; font-size: 0.9rem; }
+  .a-body :global(code) { font-family: var(--font-mono); font-size: 0.92em; }
+  .a-body :global(:not(pre) > code) { background: var(--paper-2); padding: 0.1em 0.35em; border-radius: var(--radius-s); }
+</style>

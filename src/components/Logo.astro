@@ -1,0 +1,9 @@
+---
+// logo-tight.png is logo.png with its transparent margin trimmed (same pixels, same colour).
+interface Props { height?: number; class?: string }
+const { height = 34, class: cls } = Astro.props;
+---
+<img src="/logo-tight.png" alt="Exopy" width={Math.round(height * 164 / 106)} height={height} class:list={['logo', cls]} decoding="async" />
+<style>
+  .logo { width: auto; }
+</style>
